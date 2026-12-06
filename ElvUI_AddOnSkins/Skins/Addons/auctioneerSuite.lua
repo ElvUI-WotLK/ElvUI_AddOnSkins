@@ -591,16 +591,19 @@ S:AddCallbackForAddon("Auc-Advanced", "Auc-Advanced", function()
 		end)
 	end
 
-	local Scan = AucAdvanced.Scan
-	if Scan then
-		hooksecurefunc(Scan , "ProgressBars", function(self)
-			if self.isSkinned then return end
+	local api = AucAdvanced.API
+	if api and api.ProgressBars then
+		local nextBar = 1
+		hooksecurefunc(api, "ProgressBars", function()
+			local bar = api["GenericProgressBar"..nextBar]
+			while bar do
+				bar:SetTemplate("Transparent")
+				bar:SetStatusBarTexture(E.media.normTex)
+				E:RegisterStatusBar(bar)
 
-			self:SetTemplate("Transparent")
-			self:SetStatusBarTexture(E.media.normTex)
-			E:RegisterStatusBar(self)
-
-			self.isSkinned = true
+				nextBar = nextBar + 1
+				bar = api["GenericProgressBar"..nextBar]
+			end
 		end)
 	end
 
